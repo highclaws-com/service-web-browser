@@ -4,3 +4,8 @@ FROM ghcr.io/m1k1o/neko/chromium:3.0.10
 # Keep Neko's Xorg/WebRTC stack and replace only the Chromium executable.
 COPY --from=cloakbrowser /root/.cloakbrowser/chromium-146.0.7680.177.5/ /opt/cloakbrowser/
 COPY --from=cloakbrowser /app/BINARY-LICENSE.md /usr/share/doc/cloakbrowser/BINARY-LICENSE.md
+
+COPY supervisor.conf /etc/neko/supervisord/chromium.conf
+COPY entrypoint.sh /etc/neko/entrypoint.sh
+COPY policies.json /etc/chromium/policies/managed/policies.json
+COPY index.html /var/www/index.html
