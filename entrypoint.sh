@@ -1,12 +1,6 @@
 #!/bin/sh
 set -eu
 
-# Chromium-compatible profile paths are part of the browser image contract.
-profile=/home/neko/.config/chromium/Default
-rm -rf "$profile/Sessions"
-rm -f "$profile/Current Tabs" "$profile/Last Tabs"
-rm -f "$profile/Current Session" "$profile/Last Session"
-
 set -- \
   --no-sandbox \
   --window-position=0,0 \

@@ -17,6 +17,7 @@
   "AllowFileSelectionDialogs": true,
   "PromptForDownloadLocation": false,
   "BookmarkBarEnabled": false,
+  "RestoreOnStartup": 5,
   "PasswordManagerEnabled": false,
   "TranslateEnabled": false,
   "BrowserLabsEnabled": false,
