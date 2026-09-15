@@ -8,7 +8,6 @@ set -- \
   --user-data-dir=/home/neko/.config/chromium \
   --no-first-run \
   --start-maximized \
-  --bwsi \
   --disable-dev-shm-usage \
   --kiosk \
   --remote-debugging-port=9222 \
