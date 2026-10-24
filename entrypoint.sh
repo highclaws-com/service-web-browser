@@ -2,7 +2,6 @@
 set -eu
 
 set -- \
-  --no-sandbox \
   --window-position=0,0 \
   --display="$DISPLAY" \
   --user-data-dir=/home/neko/.config/chromium \
