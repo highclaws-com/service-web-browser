@@ -1,5 +1,5 @@
 FROM cloakhq/cloakbrowser@sha256:62d4aa2d89525757e477df822ceb39bffcfbd9956c073b2ce84a7fee4f5ff5ea AS cloakbrowser
-FROM ghcr.io/m1k1o/neko/chromium:3.0.10
+FROM ghcr.io/m1k1o/neko/chromium:3.2.0
 
 # Keep Neko's Xorg/WebRTC stack and replace only the Chromium executable.
 COPY --from=cloakbrowser /root/.cloakbrowser/chromium-146.0.7680.177.5/ /opt/cloakbrowser/
@@ -18,4 +18,8 @@ RUN apt-get update \
 COPY supervisor.conf /etc/neko/supervisord/chromium.conf
 COPY entrypoint.sh /etc/neko/entrypoint.sh
 COPY policies.json /etc/chromium/policies/managed/policies.json
-COPY index.html /var/www/index.html
+COPY auto-login.js override.css /var/www/
+RUN sed -i \
+    -e 's|<head>|<head><script src="auto-login.js"></script><link rel="stylesheet" href="override.css" />|' \
+    -e 's|<title>n.eko</title>|<title>Web Browser</title>|' \
+    /var/www/index.html
